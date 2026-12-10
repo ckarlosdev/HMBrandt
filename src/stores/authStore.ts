@@ -17,15 +17,15 @@ const storedToken = localStorage.getItem("auth_token");
 const storedRefreshToken = localStorage.getItem("refresh_token");
 
 export const useAuthStore = create<AuthState>((set) => ({
-    token: storedToken,
-    refreshToken: storedRefreshToken,
-    isAuthenticated: !!storedToken,
+  token: storedToken,
+  refreshToken: storedRefreshToken,
+  isAuthenticated: !!storedToken,
 
-//   token:
-//     "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sInN1YiI6ImNyYW1pcmV6QGhtYnJhbmR0LmNvbSIsImlhdCI6MTc3Mzc3ODQzNiwiZXhwIjoxNzczNzc5MzM2fQ.zdT577mRt8UryijY50lYjjrPaVS3-bTLkP9Uz7p2o34",
-//   refreshToken:
-//     "a132fd94-f196-49b8-a158-59a40beca80b.d126eaac-a456-4a87-8d0c-1b2d2a546420",
-//   isAuthenticated: true,
+  // token:
+  //   "",
+  // refreshToken:
+  //   "",
+  // isAuthenticated: true,
 
   activeModule: "Home",
   user: null,
