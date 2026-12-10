@@ -10,14 +10,27 @@ import {
 import hmbLogo from "./assets/hmbLogo.png";
 import "./styles/buttons.css";
 import { MdLogout } from "react-icons/md";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "./hooks/apiConfig";
 import { useAuthStore } from "../src/stores/authStore";
 import useUserMe from "./hooks/useUser";
-import { CARDS_DATA } from "./types/utils";
+import { CARDS_DATA, type CardItem } from "./types/utils";
 
 function App() {
+  const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
+
+  // Al volver con "atrás" (bfcache en iOS/Safari) la página se restaura con el
+  // estado anterior: limpiamos el spinner de navegación.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setNavigatingTo(null);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   const handleNavigation = (url: string, type: string) => {
+    if (navigatingTo) return; // evita doble toque
     const targetUrl = new URL(url);
 
     // 1. Solo adjuntamos tokens si el tipo requiere SSO/autenticación externa
@@ -34,7 +47,8 @@ function App() {
     }
 
     // 2. La navegación se ejecuta SIEMPRE para todos los tipos
-    window.location.href = targetUrl.toString();
+    setNavigatingTo(type);
+    window.location.assign(targetUrl.toString());
   };
 
   const [isLoading, setIsLoading] = useState(false);
@@ -51,15 +65,23 @@ function App() {
       console.error("Error revoking token, loging out local...", error);
     } finally {
       logout();
-      window.location.href = "https://ckarlosdev.github.io/login/";
+      window.location.assign("https://ckarlosdev.github.io/login/");
     }
   };
 
   if (loadingUser) {
-    return <Spinner />;
+    return (
+      <div className="min-vh-100 d-flex flex-column justify-content-center align-items-center gap-4 bg-light">
+        <img className="header-logo" src={hmbLogo} alt="HM Brandt" />
+        <Spinner animation="border" variant="secondary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </Spinner>
+      </div>
+    );
   }
 
   const fullName = userAuth?.fullName || "Guest";
+  const firstName = fullName.trim().split(/\s+/)[0] || "Guest";
   const initials =
     fullName
       .trim()
@@ -83,7 +105,7 @@ function App() {
         <Button
           variant="outline-secondary"
           onClick={() =>
-            (window.location.href = "https://ckarlosdev.github.io/login/")
+            window.location.assign("https://ckarlosdev.github.io/login/")
           }
         >
           Go to Login
@@ -150,49 +172,55 @@ function App() {
         </div>
       </header>
 
-      <Row className="flex-grow-1 m-0 bg-light">
-        <Col className="d-flex justify-content-center p-2 p-md-4">
-          <Row className="flex-grow-1 m-0">
-            <Col className="d-flex justify-content-center p-2 p-md-4">
-              <div style={{ width: "100%" }}>
-                <h3 className="text-center mb-3 mb-md-5">Select a Module</h3>
+      <main className="flex-grow-1 bg-light p-3 p-md-4">
+        <div className="text-center mb-4 mb-md-5 pt-2 pt-md-3">
+          <h3 className="mb-1 fw-bold">Hi, {firstName}</h3>
+          <p className="text-secondary mb-0">Select a module</p>
+        </div>
 
-                <Row className="g-4 justify-content-center">
-                  {CARDS_DATA.filter((card) =>
-                    canAccess(card.requiredRoles),
-                  ).map((modulo: any) => (
-                    <Col key={modulo.name} xs={12} md={6} lg={4}>
-                      <Card
-                        className="module-card bg-white shadow border rounded-4 text-center hover-shadow-lg transition w-100 h-100"
-                        as="button"
-                        onClick={() =>
-                          handleNavigation(modulo.url, modulo.name)
-                        }
-                        style={{
-                          border: "none",
-                          cursor: "pointer",
-                          appearance: "none",
-                        }}
-                      >
-                        <Card.Title className="module-title">
-                          {modulo.name}
-                        </Card.Title>
-                        <Card.Body>
-                          <img
-                            className="module-logo"
-                            src={modulo.logo}
-                            alt=""
-                          />
-                        </Card.Body>
-                      </Card>
-                    </Col>
-                  ))}
-                </Row>
-              </div>
-            </Col>
-          </Row>
-        </Col>
-      </Row>
+        <Row className="g-4 justify-content-center">
+          {CARDS_DATA.filter((card) => canAccess(card.requiredRoles)).map(
+            (modulo: CardItem) => {
+              const isOpening = navigatingTo === modulo.name;
+              return (
+                <Col key={modulo.name} xs={12} md={6} lg={4}>
+                  <Card
+                    className="module-card bg-white shadow border rounded-4 text-center hover-shadow-lg transition w-100 h-100"
+                    as="button"
+                    disabled={navigatingTo !== null}
+                    aria-busy={isOpening}
+                    onClick={() => handleNavigation(modulo.url, modulo.name)}
+                    style={{
+                      border: "none",
+                      cursor: "pointer",
+                      appearance: "none",
+                    }}
+                  >
+                    <Card.Title className="module-title">
+                      {modulo.name}
+                    </Card.Title>
+                    <Card.Body className="position-relative">
+                      <img
+                        className="module-logo"
+                        src={modulo.logo}
+                        alt=""
+                        style={{ opacity: isOpening ? 0.3 : 1 }}
+                      />
+                      {isOpening && (
+                        <div className="position-absolute top-50 start-50 translate-middle">
+                          <Spinner animation="border" variant="secondary">
+                            <span className="visually-hidden">Opening...</span>
+                          </Spinner>
+                        </div>
+                      )}
+                    </Card.Body>
+                  </Card>
+                </Col>
+              );
+            },
+          )}
+        </Row>
+      </main>
     </Container>
   );
 }

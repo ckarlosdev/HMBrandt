@@ -12,8 +12,9 @@
 }
 
 .transition:active {
-  transform: translateY(-2px); /* Efecto de "presionado" */
+  transform: scale(0.97); /* Efecto de "presionado" (visible al tocar en móvil) */
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1) !important;
+  transition-duration: 0.1s;
 }
 
 /* ---------- Header ---------- */
@@ -103,6 +104,16 @@
   padding: 1.5rem 1rem;
   justify-content: center;
   align-items: center;
+}
+
+.module-card {
+  -webkit-tap-highlight-color: transparent; /* quita el flash gris de iOS/Android */
+}
+
+/* Mientras se abre un módulo: tarjetas bloqueadas pero sin aspecto "gris" del navegador */
+.module-card:disabled {
+  color: inherit;
+  cursor: progress !important;
 }
 
 .module-title {
