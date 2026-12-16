@@ -101,9 +101,14 @@
 
 /* ---------- Module cards ---------- */
 .module-card {
-  padding: 1.5rem 1rem;
+  padding: 1rem 0.75rem;
   justify-content: center;
   align-items: center;
+}
+
+.module-card .card-body {
+  padding: 0.5rem;
+  flex: 0 0 auto;
 }
 
 .module-card {
@@ -118,38 +123,49 @@
 
 .module-title {
   font-weight: bold;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   line-height: 1.2;
   text-wrap: balance;
+  margin-bottom: 0.5rem;
 }
 
 .module-logo {
-  width: clamp(64px, 20vw, 100px);
+  width: clamp(56px, 12vw, 80px);
   height: auto;
 }
 
 /* Tablets (iPad portrait & landscape) */
 @media (min-width: 768px) {
   .module-card {
-    padding: 2rem 1rem;
+    padding: 1.25rem 0.75rem;
   }
   .module-title {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
   }
 }
 
 /* Large desktop */
 @media (min-width: 1200px) {
   .module-card {
-    padding: 3rem 1.5rem;
+    padding: 1.5rem 1rem;
   }
   .module-title {
-    font-size: 1.75rem;
+    font-size: 1.4rem;
   }
 }
 
 @media (min-width: 1400px) {
   .module-title {
-    font-size: 30px;
+    font-size: 1.5rem;
+  }
+}
+
+/* Pantallas bajas (iPad horizontal con barras de Safari) */
+@media (min-width: 768px) and (max-height: 820px) {
+  .module-card {
+    padding: 0.75rem;
+  }
+  .module-logo {
+    width: 64px;
   }
 }

@@ -173,17 +173,17 @@ function App() {
       </header>
 
       <main className="flex-grow-1 bg-light p-3 p-md-4">
-        <div className="text-center mb-4 mb-md-5 pt-2 pt-md-3">
+        <div className="text-center mb-3 mb-md-4 pt-1 pt-md-2">
           <h3 className="mb-1 fw-bold">Hi, {firstName}</h3>
           <p className="text-secondary mb-0">Select a module</p>
         </div>
 
-        <Row className="g-4 justify-content-center">
+        <Row className="g-3 justify-content-center">
           {CARDS_DATA.filter((card) => canAccess(card.requiredRoles)).map(
             (modulo: CardItem) => {
               const isOpening = navigatingTo === modulo.name;
               return (
-                <Col key={modulo.name} xs={12} md={6} lg={4}>
+                <Col key={modulo.name} xs={12} sm={6} md={4} lg={3}>
                   <Card
                     className="module-card bg-white shadow border rounded-4 text-center hover-shadow-lg transition w-100 h-100"
                     as="button"

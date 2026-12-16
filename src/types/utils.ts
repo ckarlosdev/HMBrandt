@@ -35,7 +35,7 @@ export const CARDS_DATA: CardItem[] = [
   {
     name: "Schedule",
     logo: assignment,
-    url: "https://ckarlosdev.github.io/crew-assignment/",
+    url: "https://ckarlosdev.github.io/jobs-schedule/",
     requiredRoles: ["ROLE_ADMIN", "ROLE_OPERATION", "ROLE_SUPERINTENDENT"],
   },
   {
