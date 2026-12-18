@@ -1,12 +1,5 @@
-import {
-  Button,
-  Card,
-  Col,
-  Container,
-  Dropdown,
-  Row,
-  Spinner,
-} from "react-bootstrap";
+import { Button, Card, Col, Container, Dropdown, Row } from "react-bootstrap";
+import { DemolitionSpinner } from "react-demolition-spinner";
 import hmbLogo from "./assets/hmbLogo.png";
 import "./styles/buttons.css";
 import { MdLogout } from "react-icons/md";
@@ -73,9 +66,11 @@ function App() {
     return (
       <div className="min-vh-100 d-flex flex-column justify-content-center align-items-center gap-4 bg-light">
         <img className="header-logo" src={hmbLogo} alt="HM Brandt" />
-        <Spinner animation="border" variant="secondary" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </Spinner>
+        <DemolitionSpinner
+          size="clamp(180px, 60vw, 260px)"
+          label="Loading"
+          ariaLabel="Loading user"
+        />
       </div>
     );
   }
@@ -204,13 +199,15 @@ function App() {
                         className="module-logo"
                         src={modulo.logo}
                         alt=""
-                        style={{ opacity: isOpening ? 0.3 : 1 }}
+                        style={{ visibility: isOpening ? "hidden" : "visible" }}
                       />
                       {isOpening && (
                         <div className="position-absolute top-50 start-50 translate-middle">
-                          <Spinner animation="border" variant="secondary">
-                            <span className="visually-hidden">Opening...</span>
-                          </Spinner>
+                          <DemolitionSpinner
+                            size="clamp(96px, 22vw, 130px)"
+                            label={false}
+                            ariaLabel={`Opening ${modulo.name}`}
+                          />
                         </div>
                       )}
                     </Card.Body>
